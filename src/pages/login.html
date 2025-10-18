@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script type="text/javascript" async>
+      window.addEventListener("load", () => {
+        const [entry] = performance.getEntriesByType("navigation");
+
+        console.log("entry");
+        console.log(entry);
+      });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="./manifest/manifest.json">
+    <link rel="stylesheet" href="./css/login.min.css">
+    <title>BikeTrail</title>
+  </head>
+  <body>
+    
+    <div class="login-page-container">
+      <h1>BikeTrail</h1>
+
+      <img src="./img/Cycle-Path-Picture.png" >
+
+      <div class="login-bar">
+        <h1>Login</h1>
+
+        <div class="input-group">
+          <label for="email">E-Mail</label>
+          <input
+            type="text"
+            name="email"
+            placeholder="Entre com o seu E-Mail aqui"
+            class="email-input"
+          >
+
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Entre com a sua Senha aqui"
+            class="password-input"
+          >
+
+          <button class="anonymous-login">Login Anonimizado</button>
+          <button class="register">Registrar-se</button>
+
+          <button class="submit">
+            <img src="./img/arrow-right.png">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/login.min.js" type="module" defer></script>
+  </body>
+</html>

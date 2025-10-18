@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="./manifest/manifest.json">
+    <link rel="stylesheet" href="./css/register.min.css" >
+    <title>BikeTrail</title>
+  </head>
+  <body>
+    
+    <div class="register-page-container">
+      <div class="header">
+        <button class="back-button">
+          <img src="./img/arrow-left.png" >
+        </button>
+
+        <h1>Registrar-se</h1>
+      </div>
+
+      <div class="form-group">
+
+        <label for="fullname">Nome Completo</label>
+        <input
+          type="text"
+          name="fullname"
+          placeholder="Entre com o seu nome completo aqui"
+          class="fullname-input"
+        >
+
+        <label for="username">Username</label>
+        <input
+          type="text"
+          name="username"
+          placeholder="Entre com o seu username aqui"
+          class="username-input"
+        >
+
+        <label for="email">E-Mail</label>
+        <input
+          type="text"
+          name="email"
+          placeholder="Entre com o seu e-mail aqui"
+          class="email-input"
+        >
+
+        <label for="password">Senha</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="Entre com a sua senha aqui"
+          class="password-input"
+        >
+
+        <label for="password_confirm">Confirme a sua Senha</label>
+        <input
+          type="password"
+          name="password_confirm"
+          placeholder="Confirme a sua senha"
+          class="password-confirm-input"
+        >
+
+        <button class="submit">
+          <img src="./img/arrow-right.png">
+        </button>
+
+      </div>
+    </div>
+
+    <script src="./js/register.min.js" type="module" defer></script>
+  </body>
+</html>

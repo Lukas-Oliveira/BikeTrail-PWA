@@ -89,3 +89,16 @@ onAuthStateChanged(auth, (user) => {
     console.log("Nenhum usuário logado.");
   }
 });
+
+function checkIfLoggedUser()
+{
+  const anonymousUserId = localStorage.getItem("anonymousUserId");
+  const userId          = localStorage.getItem("userId");
+
+  if (anonymousUserId || userId)
+  {
+    window.location.href = "/home.html";
+  }
+}
+
+window.addEventListener("load", checkIfLoggedUser);

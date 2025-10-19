@@ -109,3 +109,16 @@ anonymousLoginButton.addEventListener("click", () => {
   localStorage.setItem("anonymousUserId", anonymousUserId);
   window.location.href = "/home.html";
 });
+
+function checkIfLoggedUser()
+{
+  const anonymousUserId = localStorage.getItem("anonymousUserId");
+  const userId          = localStorage.getItem("userId");
+
+  if (anonymousUserId || userId)
+  {
+    window.location.href = "/home.html";
+  }
+}
+
+window.addEventListener("load", checkIfLoggedUser);

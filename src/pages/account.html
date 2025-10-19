@@ -12,24 +12,11 @@
     
     <div class="profile-container">
       <img src="./img/profile_user_icon.png" >
-      <h3>user@email.com</h3>
+      <h3></h3>
 
       <button class="logout">Deslogar</button>
 
-      <ul class="finished-routes">
-        <!--
-        <li>
-          <div class="finished-route">
-            <h5>ffed845d-124e-40bb-b56f-01f4a99bfd18</h5>
-            <p>Origem Latitude: 10</p>
-            <p>Origem Longitude: 10</p>
-            <p>Destino Latitude: 20</p>
-            <p>Destino Longitude: 20</p>
-            <p>Distância Percorrida: 5000m</p>
-          </div>
-        </li>
-        -->
-      </ul>
+      <ul class="finished-routes"></ul>
     </div>
 
     <div class="bottom-tab-container">
@@ -50,7 +37,11 @@
     <script>
       function loadFinishedRoutes()
       {
+        let currentUserId = localStorage.getItem("userId") ?? "Anonymous";
         let finishedRoutes = JSON.parse(localStorage.getItem("biketrail-finished-routes"));
+
+        finishedRoutes = finishedRoutes.filter(finishedRoute => finishedRoute.account === currentUserId);
+
         if (finishedRoutes)
           finishedRoutes.forEach(route => renderRouteObject(route));          
       }

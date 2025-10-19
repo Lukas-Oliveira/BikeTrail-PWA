@@ -45,8 +45,9 @@ logoutButton.addEventListener("click", async () => {
   try
   {
     localStorage.removeItem("anonymousUserId");
+    localStorage.removeItem("userId");
+
     await signOut(auth);
-    console.log("Usuário deslogado com sucesso!");
     window.location.href = "/login.html";
   }
   catch(error)
@@ -62,3 +63,13 @@ const accountTabButton = document.querySelector("button.account-tab");
 
 homeTabButton.addEventListener("click", () => window.location.href = "/home.html");
 searchTabButton.addEventListener("click", () => window.location.href = "/search.html");
+
+function loadProfileId()
+{
+  const profileIdElement = document.querySelector("div.profile-container > h3");
+  const currentUserId = localStorage.getItem("userId") ?? "Anonymous";
+
+  profileIdElement.textContent = currentUserId;
+}
+
+window.onload = loadProfileId;

@@ -64,6 +64,16 @@ div.profile-container ul.finished-routes li div.finished-route
   border-radius: 8px;
 }
 
+div.profile-container ul.finished-routes li div.finished-route button.remove
+{
+  margin-top: 1rem;
+  padding: 8px 12px;
+  border-radius: 100px;
+  border: none;
+  color: #FFF;
+  background-color: #C3423F;
+}
+
 div.bottom-tab-container
 {
   width: 100vw;

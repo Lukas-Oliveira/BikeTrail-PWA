@@ -37,7 +37,7 @@
     <script>
       function loadFinishedRoutes()
       {
-        let currentUserId = localStorage.getItem("userId") ?? "Anonymous";
+        let currentUserId  = localStorage.getItem("userId") ?? "Anonymous";
         let finishedRoutes = JSON.parse(localStorage.getItem("biketrail-finished-routes"));
 
         finishedRoutes = finishedRoutes.filter(finishedRoute => finishedRoute.account === currentUserId);
@@ -77,8 +77,26 @@
         const distanceP = document.createElement("p");
         distanceP.innerText = `Distância Percorrida: ${route.distance}`;
         divElement.appendChild(distanceP);
+
+        const removeButton = document.createElement("button");
+        removeButton.classList.add("remove");
+        removeButton.innerText = "Remover";
+        divElement.appendChild(removeButton);
+        removeButton.addEventListener("click", () => removeFinishedRoute(route));
+
         liElement.appendChild(divElement);
         list.appendChild(liElement);
+      }
+
+      function removeFinishedRoute(route)
+      {
+        let routeId = route.id;
+
+        let finishedRoutes = JSON.parse(localStorage.getItem("biketrail-finished-routes"));
+        finishedRoutes = finishedRoutes.filter(finishedRoute => finishedRoute.id !== routeId);
+
+        localStorage.setItem("biketrail-finished-routes", JSON.stringify(finishedRoutes));
+        window.location.reload();
       }
 
       loadFinishedRoutes();

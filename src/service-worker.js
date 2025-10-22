@@ -1,4 +1,4 @@
-const CACHE_NAME = "biketrail-v1.08";
+const CACHE_NAME = "biketrail-v1.09";
 
 const FILES_TO_CACHE = [
   "/account.html",

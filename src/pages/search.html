@@ -36,8 +36,6 @@
     </div>
 
     <script>
-      // await google.maps.importLibrary("places");
-      
       function initAutocomplete()
       {
         let inputTargetDestination = document.querySelector("div.search-container > input.target-destination");
@@ -72,14 +70,15 @@
         localStorage.setItem("biketrail-target-destination", JSON.stringify(destination));
         window.location.href = "/home.html";
       }
-
-      // google.maps.event.addDomListener(window, "load", initAutocomplete);
     </script>
-    <script src="./js/search.min.js" type="module" defer></script>
+
     <script
       src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCgQJFeMTvdfuwlFtSanMsg5R9y5-FAZdE&libraries=places&callback=initAutocomplete"
       async
       defer
     ></script>
+    
+    <script src="./js/search.min.js" type="module" defer></script>
+    
   </body>
 </html>

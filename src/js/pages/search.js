@@ -1,13 +1,6 @@
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-// Your web app's Firebase Configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyDQenb2upq8q5xAzDdstagLlU2cSAGKf6I",
   authDomain: "biketrail-b87e8.firebaseapp.com",
@@ -18,31 +11,22 @@ const firebaseConfig = {
   measurementId: "G-57J4WQ5V7Q"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 // Monitora o estado de autenticação
-// Isso verifica se o usuário já está logado ao carregar a página
-onAuthStateChanged(auth, (user) => {
-
+// Verifica se o usuário já está logado ao carregar a página
+onAuthStateChanged(auth, onAuthStateChangedEvent);
+function onAuthStateChangedEvent(user)
+{
   const anonymousUserId = localStorage.getItem("anonymousUserId");
 
-  if (!user && anonymousUserId === null)
-  {
-    // Se não houver usuário logado, redireciona para a página de login
-    console.log("Nenhum usuário logado. Redirecionado para login.");
+  if (!user && !anonymousUserId)
     window.location.href = "/login.html";
-  }
-  else
-  {
-    console.log("Usuário logado:", user.email);
-  }
-});
+}
 
-const homeTabButton = document.querySelector("button.home-tab");
-const searchTabButton = document.querySelector("button.search-tab");
+const homeTabButton    = document.querySelector("button.home-tab");
+const searchTabButton  = document.querySelector("button.search-tab");
 const accountTabButton = document.querySelector("button.account-tab");
 
 homeTabButton.addEventListener("click", () => window.location.href = "/home.html");

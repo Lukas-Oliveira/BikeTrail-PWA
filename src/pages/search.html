@@ -47,9 +47,6 @@
 
         autocomplete.addListener("place_changed", () => {
           const place = autocomplete.getPlace();
-          // console.log("Selecionado: ");
-          // console.log(place.geometry.location.lat());
-          // console.log(place.geometry.location.lng());
           saveDestination(
             {
               latitude: place.geometry.location.lat(),

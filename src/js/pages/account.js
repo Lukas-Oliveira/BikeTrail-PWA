@@ -31,6 +31,7 @@ async function logoutButtonEvent()
   {
     localStorage.removeItem("anonymousUserId");
     localStorage.removeItem("userId");
+    localStorage.removeItem("biketrail-target-destination");
 
     await signOut(auth);
     window.location.href = "/login.html";

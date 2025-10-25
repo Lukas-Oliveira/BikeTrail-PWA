@@ -132,7 +132,7 @@ function checkIfUserReachedDestination(userLocation)
 
 function addFinishedRoute(newRoute)
 {
-  const finishedRoutes = JSON.parse(localStorage.getItem("biketrail-finished-routes"));
+  let finishedRoutes = JSON.parse(localStorage.getItem("biketrail-finished-routes"));
   if (!finishedRoutes)
     finishedRoutes = [];
 
@@ -225,6 +225,8 @@ function openDialog()
   document.getElementById("dialog").style.display = "flex";
 }
 
+const dialogButton = document.querySelector("div#dialog > div.dialog-box > button");
+dialogButton.addEventListener("click", () => closeDialog());
 function closeDialog()
 {
   document.getElementById("dialog").style.display = "none";
@@ -240,7 +242,7 @@ function loadGoogleMaps()
 {
   const scriptElement = document.createElement("script");
 
-  scriptElement.src    = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCgQJFeMTvdfuwlFtSanMsg5R9y5-FAZdE&callback=initMap";
+  scriptElement.src    = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCgQJFeMTvdfuwlFtSanMsg5R9y5-FAZdE";
   scriptElement.async  = true;
   scriptElement.defer  = true;
   scriptElement.onload = initMap;

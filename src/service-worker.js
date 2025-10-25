@@ -1,4 +1,4 @@
-const CACHE_NAME = "biketrail-v1.09";
+const CACHE_NAME = "biketrail-v1.15";
 
 const FILES_TO_CACHE = [
   "/account.html",
@@ -37,37 +37,42 @@ const FILES_TO_CACHE = [
 ];
 
 self.addEventListener("install", event => {
-  console.log("Service Worker: Instalando...");
-
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      console.log("Service Worker: Arquivos Cacheados");
       return cache.addAll(FILES_TO_CACHE);
     })
   );
 });
 
 self.addEventListener("activate", event => {
-  console.log("Service Worker: Ativando...");
-
   event.waitUntil(
-    caches.keys().then(keys => 
-      Promise.all(
-        keys.map(key => {
-          if (key !== CACHE_NAME) {
-            console.log("Service Worker: Removendo cache antigo");
-            return caches.delete(key);
-          }
-        })
+    caches.keys().then(keys => {
+      return Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
       )
-    )
+    })
   );
 });
 
+// Estratégia Network-First
 self.addEventListener("fetch", event => {
   event.respondWith(
-    caches.match(event.request).then(response => {
-      return response || fetch(event.request);
-    })
-  );
+    fetch(event.request)
+      .then(response => {
+        // Se a requisição for bem-sucedida, atualiza o cache
+        const responseClone = response.clone();
+        caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, responseClone);
+        });
+
+        return response;
+      })
+      .catch(() => {
+        return caches.match(event.request).then(cachedResponse => {
+          return cachedResponse
+        });
+      })
+  )
 });

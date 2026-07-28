@@ -8,6 +8,10 @@ const paths = {
     src : "src/img/*",
     dest: "dist/img/"
   },
+  icons: {
+    src : "src/icons/*",
+    dest: "dist/icons/"
+  },
   serviceWorker: {
     src : "src/service-worker.js",
     dest: "dist/"
@@ -32,6 +36,24 @@ function watchImgsFolderTask()
 function deleteImgsTask()
 {
   deleteSync(path.join(paths.img.dest));
+
+  return Promise.resolve();
+}
+
+function updateIconsTask()
+{
+  return src(paths.icons.src, { encoding: false })
+    .pipe(dest(paths.icons.dest));
+}
+
+function watchIconsTask()
+{
+  watch(paths.icons.src, updateIconsTask);
+}
+
+function deleteIconsTask()
+{
+  deleteSync(path.join(paths.icons.dest));
 
   return Promise.resolve();
 }
@@ -74,6 +96,7 @@ function deleteManifestFileTask()
 function updateAssetsTask()
 {
   updateImgsTask();
+  updateIconsTask();
   updateServiceWorkerFileTask();
   updateManifestFileTask();
 
@@ -83,6 +106,7 @@ function updateAssetsTask()
 function watchAssetsTask()
 {
   watchImgsFolderTask();
+  watchIconsTask();
   watchServiceWorkerFileTask();
   watchManifestTask();
 }
@@ -90,6 +114,7 @@ function watchAssetsTask()
 function deleteAssetsTask()
 {
   deleteImgsTask();
+  deleteIconsTask();
   deleteServiceWorkerFileTask();
   deleteManifestFileTask();
 

@@ -1,30 +1,3 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, onAuthStateChanged  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDQenb2upq8q5xAzDdstagLlU2cSAGKf6I",
-  authDomain: "biketrail-b87e8.firebaseapp.com",
-  projectId: "biketrail-b87e8",
-  storageBucket: "biketrail-b87e8.firebasestorage.app",
-  messagingSenderId: "1037915408821",
-  appId: "1:1037915408821:web:41669495c3121e6de831fc",
-  measurementId: "G-57J4WQ5V7Q"
-};
-
-const app  = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-// Monitora o estado de autenticação
-// Verifica se o usuário já está logado ao carregar a página
-onAuthStateChanged(auth, onAuthStateChangedEvent);
-function onAuthStateChangedEvent(user)
-{
-  const anonymousUserId = localStorage.getItem("anonymousUserId");
-
-  if (!user && !anonymousUserId)
-    window.location.href = "/login.html";
-}
-
 let map;
 let userLocationMarker;
 let originMarker;
@@ -176,8 +149,8 @@ async function printRoute(position)
 async function calculateRoute(origin, destination)
 {
   const requestHeaders = {
-    "Content-Type": "application/json",
-    "X-Goog-Api-Key": "AIzaSyCgQJFeMTvdfuwlFtSanMsg5R9y5-FAZdE",
+    "Content-Type"    : "application/json",
+    "X-Goog-Api-Key"  : API_CREDENTIAL,
     "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"
   };
   const requestBody = {
@@ -242,7 +215,7 @@ function loadGoogleMaps()
 {
   const scriptElement = document.createElement("script");
 
-  scriptElement.src    = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCgQJFeMTvdfuwlFtSanMsg5R9y5-FAZdE";
+  scriptElement.src    = `https://maps.googleapis.com/maps/api/js?key=${API_CREDENTIAL}`;
   scriptElement.async  = true;
   scriptElement.defer  = true;
   scriptElement.onload = initMap;

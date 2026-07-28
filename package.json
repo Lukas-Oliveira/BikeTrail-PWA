@@ -4,7 +4,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start-server": "npx http-server ./dist --port 5050",
+    "start-server": "npx http-server ./dist --port 5050 --cors ",
     "start-development-mode": "npx gulp development",
     "development": "npm-run-all --parallel start-server start-development-mode"
   },

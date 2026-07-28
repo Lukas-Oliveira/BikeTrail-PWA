@@ -176,8 +176,8 @@ async function printRoute(position)
 async function calculateRoute(origin, destination)
 {
   const requestHeaders = {
-    "Content-Type": "application/json",
-    "X-Goog-Api-Key": "AIzaSyCgQJFeMTvdfuwlFtSanMsg5R9y5-FAZdE",
+    "Content-Type"    : "application/json",
+    "X-Goog-Api-Key"  : API_CREDENTIAL,
     "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"
   };
   const requestBody = {
@@ -242,7 +242,7 @@ function loadGoogleMaps()
 {
   const scriptElement = document.createElement("script");
 
-  scriptElement.src    = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCgQJFeMTvdfuwlFtSanMsg5R9y5-FAZdE";
+  scriptElement.src    = `https://maps.googleapis.com/maps/api/js?key=${API_CREDENTIAL}`;
   scriptElement.async  = true;
   scriptElement.defer  = true;
   scriptElement.onload = initMap;
